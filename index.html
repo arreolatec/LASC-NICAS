@@ -122,6 +122,34 @@
       max-width: 100%;
     }
 
+    /* Estilo para construcciones incrustadas e imagenes de GeoGebra */
+    .geogebra-box {
+      background-color: #f9fcff;
+      border: 1px solid #003366;
+      padding: 10px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .geogebra-iframe {
+      width: 100%;
+      max-width: 760px;
+      height: 400px;
+      border: 2px solid #003366;
+      display: block;
+      margin: 10px auto;
+    }
+
+    .imagen-geogebra {
+      max-width: 100%;
+      width: 520px;
+      height: auto;
+      border: 1px solid #003366;
+      display: block;
+      margin: 10px auto;
+    }
+
     /* Tablas sencillas */
     table {
       width: 100%;
@@ -250,8 +278,21 @@
       </div>
 
       <!-- Canvas sencillo donde dibuje un cono y dos esferas de Dandelin -->
-      <p style="text-align: center;"><b>Cono con 2 Esferas de Dandelin (Elipse)</b></p>
+      <p style="text-align: center;"><b>Dibujo hecho en Canvas: Cono con 2 Esferas de Dandelin (Elipse)</b></p>
       <canvas id="dibujoInicio" width="300" height="300"></canvas>
+
+      <!-- Espacio para tu construccion o imagen real de Esferas de Dandelin en GeoGebra -->
+      <div class="geogebra-box">
+        <p><b>Construccion en GeoGebra: Esferas de Dandelin (Vista 3D)</b></p>
+        <!-- Reemplaza TU_ID_DANDELIN con el ID real de tu construccion en GeoGebra -->
+        <iframe class="geogebra-iframe"
+                src="https://www.geogebra.org/3d/zbtmtdhr"
+                
+                title="Esferas de Dandelin en GeoGebra"
+                allowfullscreen></iframe>
+        <!-- Si prefieres imagen en vez de iframe, quita el comentario de la siguiente linea: -->
+        <!-- <img class="imagen-geogebra" src="img/dandelin-geogebra.png" alt="Esferas de Dandelin en GeoGebra"> -->
+      </div>
 
       <ul>
         <li><b>En la Elipse:</b> Caben 2 esferas en un mismo cono. Por eso tiene 2 focos (F1 y F2) y la suma de distancias siempre da lo mismo.</li>
@@ -285,16 +326,20 @@
         <li>Para comprobar: Pon un punto P en la curva y usa la herramienta <b>Distancia</b> entre C y P; siempre medira 3.</li>
       </ol>
 
-      <!-- Dibujador interactivo basico de Circunferencia -->
-      <div class="caja-gris">
-        <h3>Graficador basico de Circunferencia</h3>
-        <p>Mueve el control para cambiar el radio (r):</p>
-        <input type="range" id="rangoCirc" min="1" max="5" step="1" value="3" oninput="dibujarCirc()">
-        <span id="textoCirc"><b>Radio r = 3 | Ecuacion: x² + y² = 9</b></span>
-        <canvas id="dibujoCirc" width="300" height="300"></canvas>
+      <!-- Espacio para tu construccion o imagen real de Circunferencia en GeoGebra -->
+      <div class="geogebra-box">
+        <p><b>Construccion en GeoGebra: Circunferencia</b></p>
+        <!-- Reemplaza TU_ID_CIRCUNFERENCIA con el ID real de tu construccion en GeoGebra -->
+        <iframe class="geogebra-iframe"
+                src="https://www.geogebra.org/calculator/rb3uvqhb?embed"
+                width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe>
+        <p title="Circunferencia en GeoGebra">
+          
+        <!-- Si prefieres imagen en vez de iframe, quita el comentario de la siguiente linea: -->
+        <!-- <img class="imagen-geogebra" src="img/circunferencia-geogebra.png" alt="Circunferencia en GeoGebra"> -->
       </div>
 
-      <!-- Ejercicio de practica -->
+     <!-- Ejercicio de practica -->
       <div class="caja-verde">
         <h3>Ejercicio de Practica (Circunferencia)</h3>
         <p>Si escribes en GeoGebra la ecuacion <b>(x - 4)² + (y + 2)² = 25</b>, ¿cual es su centro y cuanto mide su radio?</p>
@@ -330,15 +375,16 @@
         <li>Para comprobar: Pon un punto P en la orilla y escribe <b>Distancia(P, F1) + Distancia(P, F2)</b>; siempre sumara 10 (que es 2a).</li>
       </ol>
 
-      <!-- Dibujador interactivo basico de Elipse -->
-      <div class="caja-gris">
-        <h3>Graficador basico de Elipse</h3>
-        <p>
-          Lado ancho (a): <input type="range" id="rangoElipseA" min="3" max="5" step="1" value="5" oninput="dibujarElipse()">
-          Lado alto (b): <input type="range" id="rangoElipseB" min="1" max="3" step="1" value="3" oninput="dibujarElipse()">
-        </p>
-        <p id="textoElipse"><b>a = 5, b = 3 | Ecuacion: x²/25 + y²/9 = 1</b></p>
-        <canvas id="dibujoElipse" width="300" height="300"></canvas>
+      <!-- Espacio para tu construccion o imagen real de Elipse en GeoGebra -->
+      <div class="geogebra-box">
+        <p><b>Construccion en GeoGebra: Elipse</b></p>
+        <!-- Reemplaza TU_ID_ELIPSE con el ID real de tu construccion en GeoGebra -->
+        <iframe class="geogebra-iframe"
+                src="https://www.geogebra.org/calculator/rb3uvqhb"
+                title="Elipse en GeoGebra"
+                allowfullscreen></iframe>
+        <!-- Si prefieres imagen en vez de iframe, quita el comentario de la siguiente linea: -->
+        <!-- <img class="imagen-geogebra" src="img/elipse-geogebra.png" alt="Elipse en GeoGebra"> -->
       </div>
 
       <!-- Ejercicio de practica -->
@@ -377,12 +423,16 @@
         <li>Para comprobar: Pon un punto P en la curva y mide <b>Distancia(P, F)</b> y <b>Distancia(P, Directriz)</b>; veras que son iguales.</li>
       </ol>
 
-      <!-- Dibujador interactivo basico de Parabola -->
-      <div class="caja-gris">
-        <h3>Graficador basico de Parabola</h3>
-        <p>Cambia la distancia focal (p): <input type="range" id="rangoPar" min="1" max="3" step="1" value="2" oninput="dibujarParabola()"></p>
-        <p id="textoPar"><b>p = 2 | Ecuacion: x² = 8y | Foco: (0, 2) | Directriz: y = -2</b></p>
-        <canvas id="dibujoPar" width="300" height="300"></canvas>
+      <!-- Espacio para tu construccion o imagen real de Parabola en GeoGebra -->
+      <div class="geogebra-box">
+        <p><b>Construccion en GeoGebra: Parabola</b></p>
+        <!-- Reemplaza TU_ID_PARABOLA con el ID real de tu construccion en GeoGebra -->
+        <iframe class="geogebra-iframe"
+                src="https://www.geogebra.org/calculator/rb3uvqhb"
+                title="Parabola en GeoGebra"
+                allowfullscreen></iframe>
+        <!-- Si prefieres imagen en vez de iframe, quita el comentario de la siguiente linea: -->
+        <!-- <img class="imagen-geogebra" src="img/parabola-geogebra.png" alt="Parabola en GeoGebra"> -->
       </div>
 
       <!-- Ejercicio de practica -->
@@ -420,6 +470,18 @@
         <li>Con herramientas: Marca <b>F1 = (-5, 0)</b> y <b>F2 = (5, 0)</b>, elige la herramienta <b>Hiperbola</b>, haz clic en F1, F2 y luego en el vertice <b>(3, 0)</b>.</li>
         <li>Para comprobar: Pon un punto P en una rama y calcula <b>abs(Distancia(P, F1) - Distancia(P, F2))</b>; siempre dara 6 (que es 2a).</li>
       </ol>
+
+      <!-- Espacio para tu construccion o imagen real de Hiperbola en GeoGebra -->
+      <div class="geogebra-box">
+        <p><b>Construccion en GeoGebra: Hiperbola</b></p>
+        <!-- Reemplaza TU_ID_HIPERBOLA con el ID real de tu construccion en GeoGebra -->
+        <iframe class="geogebra-iframe"
+                src="https://www.geogebra.org/calculator/rb3uvqhb"
+                title="Hiperbola en GeoGebra"
+                allowfullscreen></iframe>
+        <!-- Si prefieres imagen en vez de iframe, quita el comentario de la siguiente linea: -->
+        <!-- <img class="imagen-geogebra" src="img/hiperbola-geogebra.png" alt="Hiperbola en GeoGebra"> -->
+      </div>
 
       <!-- Dibujador interactivo basico de Hiperbola -->
       <div class="caja-gris">
