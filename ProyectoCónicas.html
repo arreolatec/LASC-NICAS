@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Las Conicas y las Esferas de Dandelin - CBTis 80</title>
+
+  <!-- Aqui van los estilos CSS basicos de mi pagina -->
+  <style>
+    body {
+      background-color: #e6f2ff;
+      font-family: Arial, sans-serif;
+      color: #000000;
+      margin: 0px;
+      padding: 15px;
+    }
+
+    /* Caja blanca central donde va todo el contenido */
+    #caja-principal {
+      background-color: #ffffff;
+      border: 2px solid #003366;
+      max-width: 850px;
+      width: 95%;
+      margin: auto;
+      padding: 15px;
+    }
+
+    /* Encabezado azul marino */
+    #encabezado {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px;
+      border: 1px solid #000000;
+    }
+
+    #encabezado h1 {
+      margin: 5px 0px;
+      font-size: 24px;
+    }
+
+    #encabezado p {
+      margin: 5px 0px;
+      font-size: 14px;
+    }
+
+    /* Menu de botones */
+    #menu {
+      background-color: #cce0ff;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #003366;
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+
+    .boton-menu {
+      background-color: #0055aa;
+      color: #ffffff;
+      border: 1px solid #000000;
+      padding: 8px 12px;
+      margin: 3px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .boton-menu:hover {
+      background-color: #003366;
+    }
+
+    /* Titulos de cada tema */
+    h2 {
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      color: #800000;
+    }
+
+    /* Cajas de colores pastel para notas y formulas */
+    .caja-amarilla {
+      background-color: #ffffcc;
+      border: 1px solid #999900;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .caja-verde {
+      background-color: #e6ffe6;
+      border: 1px solid #006600;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .caja-roja {
+      background-color: #ffe6e6;
+      border: 1px solid #990000;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .caja-gris {
+      background-color: #f2f2f2;
+      border: 1px solid #666666;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Estilo de los cuadros de dibujo (canvas) */
+    canvas {
+      background-color: #ffffff;
+      border: 2px solid #000000;
+      display: block;
+      margin: 10px auto;
+      max-width: 100%;
+    }
+
+    /* Tablas sencillas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    th {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 8px;
+    }
+
+    td {
+      padding: 8px;
+    }
+
+    /* Botones de ejercicios */
+    .boton-ver {
+      background-color: #006600;
+      color: #ffffff;
+      border: 1px solid #000000;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Para ocultar las secciones y las respuestas al inicio */
+    .seccion {
+      display: none;
+    }
+
+    .respuesta-oculta {
+      display: none;
+      background-color: #e6ffe6;
+      border: 1px solid #006600;
+      padding: 8px;
+      margin-top: 8px;
+    }
+
+    /* Pie de pagina */
+    #pie-pagina {
+      background-color: #f2f2f2;
+      border-top: 2px solid #003366;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Empieza la caja principal de la pagina -->
+  <div id="caja-principal">
+
+    <!-- Aqui empieza el encabezado -->
+    <div id="encabezado">
+      <h1>Las Conicas y las Esferas de Dandelin</h1>
+      <p>Proyecto PAEC - CBTis No. 80 | Temas Selectos de Matematicas II y Elabora Pagina Web</p>
+    </div>
+
+    <!-- Aqui empieza el menu de navegacion -->
+    <div id="menu">
+      <button class="boton-menu" onclick="cambiarSeccion('inicio')">Inicio y Dandelin</button>
+      <button class="boton-menu" onclick="cambiarSeccion('circunferencia')">1. Circunferencia</button>
+      <button class="boton-menu" onclick="cambiarSeccion('elipse')">2. Elipse</button>
+      <button class="boton-menu" onclick="cambiarSeccion('parabola')">3. Parabola</button>
+      <button class="boton-menu" onclick="cambiarSeccion('hiperbola')">4. Hiperbola</button>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECCION 0: INICIO Y ESFERAS DE DANDELIN                    -->
+    <!-- ========================================================== -->
+    <div id="inicio" class="seccion" style="display: block;">
+      <h2>1. ¿Que son las Secciones Conicas?</h2>
+      <p>
+        Un <b>cono circular de doble hoja</b> son dos conos pegados por su punta (llamada <b>vertice</b>), uno arriba y otro abajo. La linea que pasa justo por en medio se llama <b>eje</b> y los lados inclinados se llaman <b>generatrices</b>.
+      </p>
+      <p>
+        Cuando cortamos este cono con un plano (como si fuera una hoja plana o un cuchillo), se forman 4 curvas diferentes segun que tan inclinado este el corte:
+      </p>
+
+      <!-- Tabla resumen de los cortes -->
+      <table border="1">
+        <tr>
+          <th>Nombre de la Conica</th>
+          <th>¿Como se corta el cono?</th>
+          <th>Forma que tiene</th>
+        </tr>
+        <tr>
+          <td><b>Circunferencia</b></td>
+          <td>El plano corta horizontalmente (perpendicular al eje).</td>
+          <td>Un circulo redondo.</td>
+        </tr>
+        <tr>
+          <td><b>Elipse</b></td>
+          <td>El plano esta inclinado y corta todo un cono sin tocar la base.</td>
+          <td>Un ovalo cerrado.</td>
+        </tr>
+        <tr>
+          <td><b>Parabola</b></td>
+          <td>El plano es paralelo a un lado (generatriz) del cono.</td>
+          <td>Una curva abierta en forma de U.</td>
+        </tr>
+        <tr>
+          <td><b>Hiperbola</b></td>
+          <td>El plano corta tanto el cono de arriba como el de abajo.</td>
+          <td>Dos curvas abiertas separadas (dos ramas).</td>
+        </tr>
+      </table>
+
+      <div class="caja-roja">
+        <b>Nota sobre los Casos Degenerados:</b><br>
+        Si el plano pasa exactamente por el <b>vertice</b> (la punta donde se juntan los conos), ya no salen curvas. En su lugar salen figuras simples: <b>un punto</b>, <b>una linea recta</b> o <b>dos lineas rectas que se cruzan en X</b>.
+      </div>
+
+      <h2>2. ¿Que son las Esferas de Dandelin?</h2>
+      <p>
+        Las <b>Esferas de Dandelin</b> son unas pelotas imaginarias que metemos dentro del cono hasta que tocan las paredes del cono y tambien tocan el plano donde hicimos el corte.
+      </p>
+
+      <div class="caja-amarilla">
+        <b>¡Dato mas importante!</b><br>
+        El punto exacto donde la esfera toca al plano de corte se convierte en el <b>FOCO (F)</b> de la conica.
+      </div>
+
+      <!-- Canvas sencillo donde dibuje un cono y dos esferas de Dandelin -->
+      <p style="text-align: center;"><b>Dibujo hecho en Canvas: Cono con 2 Esferas de Dandelin (Elipse)</b></p>
+      <canvas id="dibujoInicio" width="300" height="300"></canvas>
+
+      <ul>
+        <li><b>En la Elipse:</b> Caben 2 esferas en un mismo cono. Por eso tiene 2 focos (F1 y F2) y la suma de distancias siempre da lo mismo.</li>
+        <li><b>En la Parabola:</b> Cabe 1 sola esfera. Tiene 1 foco y una linea llamada directriz.</li>
+        <li><b>En la Hiperbola:</b> Se pone 1 esfera en el cono de arriba y 1 esfera en el cono de abajo. Tiene 2 focos.</li>
+      </ul>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECCION 1: CIRCUNFERENCIA                                  -->
+    <!-- ========================================================== -->
+    <div id="circunferencia" class="seccion">
+      <h2>1. La Circunferencia</h2>
+      <p>
+        <b>¿Como surge del cono?</b> Se obtiene cuando cortamos el cono de forma totalmente horizontal (perpendicular al eje).
+      </p>
+      <p>
+        <b>Esfera de Dandelin:</b> Solo se usa 1 esfera dentro del cono. Como el corte es horizontal, la esfera toca el plano justo en el <b>Centro C(h, k)</b>. Todos los puntos de la orilla estan a la misma distancia <b>r (radio)</b> del centro.
+      </p>
+
+      <div class="caja-amarilla">
+        <b>Ecuacion Ordinaria:</b> (x - h)² + (y - k)² = r²<br>
+        <b>Ecuacion General:</b> x² + y² + Dx + Ey + F = 0
+      </div>
+
+      <h3>Pasos para graficar en GeoGebra:</h3>
+      <ol>
+        <li>Abre GeoGebra y en la barra de <b>Entrada</b> escribe: <b>(x - 1)^2 + (y - 2)^2 = 9</b> y dale Enter.</li>
+        <li>Otra forma: Usa la herramienta <b>Punto</b> y marca el centro <b>C = (1, 2)</b>.</li>
+        <li>Elige la herramienta <b>Circunferencia (centro, radio)</b>, haz clic en C y escribe el radio <b>3</b>.</li>
+        <li>Para comprobar: Pon un punto P en la curva y usa la herramienta <b>Distancia</b> entre C y P; siempre medira 3.</li>
+      </ol>
+
+      <!-- Dibujador interactivo basico de Circunferencia -->
+      <div class="caja-gris">
+        <h3>Graficador basico de Circunferencia</h3>
+        <p>Mueve el control para cambiar el radio (r):</p>
+        <input type="range" id="rangoCirc" min="1" max="5" step="1" value="3" oninput="dibujarCirc()">
+        <span id="textoCirc"><b>Radio r = 3 | Ecuacion: x² + y² = 9</b></span>
+        <canvas id="dibujoCirc" width="300" height="300"></canvas>
+      </div>
+
+      <!-- Ejercicio de practica -->
+      <div class="caja-verde">
+        <h3>Ejercicio de Practica (Circunferencia)</h3>
+        <p>Si escribes en GeoGebra la ecuacion <b>(x - 4)² + (y + 2)² = 25</b>, ¿cual es su centro y cuanto mide su radio?</p>
+        <button class="boton-ver" onclick="mostrarRespuesta('respCirc')">Ver respuesta</button>
+        <div id="respCirc" class="respuesta-oculta">
+          <b>Respuesta:</b> El centro es <b>C(4, -2)</b> (se cambian los signos de adentro) y el radio es <b>r = 5</b> (porque la raiz cuadrada de 25 es 5).
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECCION 2: ELIPSE                                          -->
+    <!-- ========================================================== -->
+    <div id="elipse" class="seccion">
+      <h2>2. La Elipse</h2>
+      <p>
+        <b>¿Como surge del cono?</b> Se forma cuando cortamos un solo cono con un plano inclinado sin tocar la base.
+      </p>
+      <p>
+        <b>Esferas de Dandelin y Propiedad Focal:</b> Se colocan 2 esferas dentro del cono (una arriba del corte y otra abajo). Los puntos donde tocan el plano son los focos <b>F1 y F2</b>. Para cualquier punto P de la elipse, la suma de distancias a los focos siempre es constante: <b>d(P, F1) + d(P, F2) = 2a</b>.
+      </p>
+
+      <div class="caja-amarilla">
+        <b>Ecuacion Ordinaria:</b> (x - h)² / a² + (y - k)² / b² = 1<br>
+        <b>Ecuacion General:</b> Ax² + Cy² + Dx + Ey + F = 0 (con A y C del mismo signo)
+      </div>
+
+      <h3>Pasos para graficar en GeoGebra:</h3>
+      <ol>
+        <li>En la barra de <b>Entrada</b> escribe: <b>x^2 / 25 + y^2 / 9 = 1</b> (aqui a = 5 y b = 3) y dale Enter.</li>
+        <li>Escribe <b>Focos(c)</b> para ver los puntos F1 = (-4, 0) y F2 = (4, 0).</li>
+        <li>Con herramientas: Marca los puntos <b>F1 = (-4, 0)</b> y <b>F2 = (4, 0)</b>, elige la herramienta <b>Elipse</b>, haz clic en F1, luego en F2 y despues en el punto <b>(0, 3)</b>.</li>
+        <li>Para comprobar: Pon un punto P en la orilla y escribe <b>Distancia(P, F1) + Distancia(P, F2)</b>; siempre sumara 10 (que es 2a).</li>
+      </ol>
+
+      <!-- Dibujador interactivo basico de Elipse -->
+      <div class="caja-gris">
+        <h3>Graficador basico de Elipse</h3>
+        <p>
+          Lado ancho (a): <input type="range" id="rangoElipseA" min="3" max="5" step="1" value="5" oninput="dibujarElipse()">
+          Lado alto (b): <input type="range" id="rangoElipseB" min="1" max="3" step="1" value="3" oninput="dibujarElipse()">
+        </p>
+        <p id="textoElipse"><b>a = 5, b = 3 | Ecuacion: x²/25 + y²/9 = 1</b></p>
+        <canvas id="dibujoElipse" width="300" height="300"></canvas>
+      </div>
+
+      <!-- Ejercicio de practica -->
+      <div class="caja-verde">
+        <h3>Ejercicio de Practica (Elipse)</h3>
+        <p>En la elipse <b>x² / 36 + y² / 16 = 1</b>, ¿cuanto mide el semieje mayor (a) y cuanto vale la suma d(P, F1) + d(P, F2)?</p>
+        <button class="boton-ver" onclick="mostrarRespuesta('respElipse')">Ver respuesta</button>
+        <div id="respElipse" class="respuesta-oculta">
+          <b>Respuesta:</b> Como a² = 36, entonces <b>a = 6</b>. La suma de distancias a los focos siempre vale 2a, es decir, 2(6) = <b>12</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECCION 3: PARABOLA                                        -->
+    <!-- ========================================================== -->
+    <div id="parabola" class="seccion">
+      <h2>3. La Parabola</h2>
+      <p>
+        <b>¿Como surge del cono?</b> Se forma cuando el plano de corte es paralelo a uno de los lados (generatriz) del cono, por eso nunca se cierra.
+      </p>
+      <p>
+        <b>Esfera de Dandelin y Propiedad Focal:</b> Solo cabe 1 esfera en el cono. El punto donde toca al plano es el <b>Foco F</b> y donde la esfera toca el cono se forma una linea recta llamada <b>Directriz</b>. Cualquier punto P de la parabola esta a la misma distancia del foco que de la directriz: <b>d(P, F) = d(P, Directriz)</b>.
+      </p>
+
+      <div class="caja-amarilla">
+        <b>Ecuacion Ordinaria:</b> (x - h)² = 4p(y - k)<br>
+        <b>Ecuacion General:</b> Ax² + Dx + Ey + F = 0
+      </div>
+
+      <h3>Pasos para graficar en GeoGebra:</h3>
+      <ol>
+        <li>En la barra de <b>Entrada</b> escribe: <b>x^2 = 8y</b> (aqui 4p = 8, por lo tanto p = 2) y dale Enter.</li>
+        <li>Escribe <b>Foco(c)</b> y <b>Directriz(c)</b> para ver el foco (0, 2) y la recta y = -2.</li>
+        <li>Con herramientas: Escribe la recta <b>y = -2</b> y marca el punto <b>F = (0, 2)</b>. Selecciona la herramienta <b>Parabola</b>, haz clic en F y luego en la recta y = -2.</li>
+        <li>Para comprobar: Pon un punto P en la curva y mide <b>Distancia(P, F)</b> y <b>Distancia(P, Directriz)</b>; veras que son iguales.</li>
+      </ol>
+
+      <!-- Dibujador interactivo basico de Parabola -->
+      <div class="caja-gris">
+        <h3>Graficador basico de Parabola</h3>
+        <p>Cambia la distancia focal (p): <input type="range" id="rangoPar" min="1" max="3" step="1" value="2" oninput="dibujarParabola()"></p>
+        <p id="textoPar"><b>p = 2 | Ecuacion: x² = 8y | Foco: (0, 2) | Directriz: y = -2</b></p>
+        <canvas id="dibujoPar" width="300" height="300"></canvas>
+      </div>
+
+      <!-- Ejercicio de practica -->
+      <div class="caja-verde">
+        <h3>Ejercicio de Practica (Parabola)</h3>
+        <p>Si una parabola tiene su vertice en (0, 0) y su foco esta en <b>F(0, 4)</b>, ¿cual es la ecuacion de su directriz?</p>
+        <button class="boton-ver" onclick="mostrarRespuesta('respPar')">Ver respuesta</button>
+        <div id="respPar" class="respuesta-oculta">
+          <b>Respuesta:</b> La directriz esta a la misma distancia pero hacia el lado contrario del vertice, asi que es la recta <b>y = -4</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECCION 4: HIPERBOLA                                       -->
+    <!-- ========================================================== -->
+    <div id="hiperbola" class="seccion">
+      <h2>4. La Hiperbola</h2>
+      <p>
+        <b>¿Como surge del cono?</b> Se forma cuando el plano corta tanto el cono de arriba como el cono de abajo, creando dos ramas abiertas opuestas.
+      </p>
+      <p>
+        <b>Esferas de Dandelin y Propiedad Focal:</b> Se mete 1 esfera en el cono de arriba y 1 esfera en el cono de abajo. Sus puntos de contacto con el plano son los focos <b>F1 y F2</b>. Para cualquier punto P de la hiperbola, la resta de distancias a los focos es constante: <b>|d(P, F1) - d(P, F2)| = 2a</b>.
+      </p>
+
+      <div class="caja-amarilla">
+        <b>Ecuacion Ordinaria:</b> (x - h)² / a² - (y - k)² / b² = 1<br>
+        <b>Ecuacion General:</b> Ax² - Cy² + Dx + Ey + F = 0 (con signos opuestos)
+      </div>
+
+      <h3>Pasos para graficar en GeoGebra:</h3>
+      <ol>
+        <li>En la barra de <b>Entrada</b> escribe: <b>x^2 / 9 - y^2 / 16 = 1</b> (aqui a = 3 y b = 4) y dale Enter.</li>
+        <li>Escribe <b>Focos(c)</b> para ver F1 = (-5, 0) y F2 = (5, 0), y <b>Asintotas(c)</b> para ver las lineas guia.</li>
+        <li>Con herramientas: Marca <b>F1 = (-5, 0)</b> y <b>F2 = (5, 0)</b>, elige la herramienta <b>Hiperbola</b>, haz clic en F1, F2 y luego en el vertice <b>(3, 0)</b>.</li>
+        <li>Para comprobar: Pon un punto P en una rama y calcula <b>abs(Distancia(P, F1) - Distancia(P, F2))</b>; siempre dara 6 (que es 2a).</li>
+      </ol>
+
+      <!-- Dibujador interactivo basico de Hiperbola -->
+      <div class="caja-gris">
+        <h3>Graficador basico de Hiperbola</h3>
+        <p>
+          Valor de a: <input type="range" id="rangoHipA" min="1" max="3" step="1" value="2" oninput="dibujarHiperbola()">
+          Valor de b: <input type="range" id="rangoHipB" min="1" max="3" step="1" value="2" oninput="dibujarHiperbola()">
+        </p>
+        <p id="textoHip"><b>a = 2, b = 2 | Ecuacion: x²/4 - y²/4 = 1</b></p>
+        <canvas id="dibujoHip" width="300" height="300"></canvas>
+      </div>
+
+      <!-- Ejercicio de practica -->
+      <div class="caja-verde">
+        <h3>Ejercicio de Practica (Hiperbola)</h3>
+        <p>¿Por que la hiperbola necesita una esfera de Dandelin en el cono superior y otra en el cono inferior?</p>
+        <button class="boton-ver" onclick="mostrarRespuesta('respHip')">Ver respuesta</button>
+        <div id="respHip" class="respuesta-oculta">
+          <b>Respuesta:</b> Porque el plano de corte atraviesa ambas hojas del cono doble, formando dos ramas separadas y cada una tiene su propio foco.
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PIE DE PAGINA: SURVEY, FUENTES Y CREDITOS PAEC             -->
+    <!-- ========================================================== -->
+    <div id="pie-pagina">
+      <!-- Mini encuesta de salida requerida por el PAEC -->
+      <div class="caja-amarilla">
+        <b>Encuesta rapida para visitantes (Expo PAEC):</b><br>
+        ¿Lograste graficar la conica con esta guia?
+        <button class="boton-ver" onclick="responderEncuesta('Si')">Si, si pude</button>
+        <button class="boton-menu" onclick="responderEncuesta('No')">No, necesito ayuda</button>
+        <p id="mensajeEncuesta" style="font-weight: bold; color: #003366; margin-top: 6px;"></p>
+      </div>
+
+      <p><b>Fuentes bibliograficas:</b></p>
+      <ul>
+        <li>Lehmann, C. H. (2012). <i>Geometria Analitica</i>. Editorial Limusa.</li>
+        <li>Swokowski, E. W. (2018). <i>Algebra y Trigonometria con Geometria Analitica</i>. Cengage Learning.</li>
+        <li>GeoGebra (2026). <i>Manual de ayuda de Conicas y Vista 3D</i>. www.geogebra.org</li>
+      </ul>
+
+      <hr>
+      <p style="text-align: center;">
+        <b>Creditos:</b> Proyecto Aula, Escuela y Comunidad (PAEC) - <b>CBTis No. 80</b>.<br>
+        Elaborado por alumnos de 5to semestre(Agosto 2026 - Enero 2027).<br>
+        <i>Uso responsable: Esta pagina educativa no contiene datos personales ni fotos privadas de estudiantes.</i>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- CODIGO JAVASCRIPT BASICO                                   -->
+  <!-- ========================================================== -->
+  <script>
+    // Funcion para cambiar entre las pestanas del menu
+    function cambiarSeccion(nombreSeccion) {
+      // Oculto todas las secciones primero
+      document.getElementById('inicio').style.display = 'none';
+      document.getElementById('circunferencia').style.display = 'none';
+      document.getElementById('elipse').style.display = 'none';
+      document.getElementById('parabola').style.display = 'none';
+      document.getElementById('hiperbola').style.display = 'none';
+
+      // Muestro solo la seccion que eligio el usuario
+      document.getElementById(nombreSeccion).style.display = 'block';
+    }
+
+    // Funcion para mostrar u ocultar la respuesta de los ejercicios
+    function mostrarRespuesta(idRespuesta) {
+      var caja = document.getElementById(idRespuesta);
+      if (caja.style.display === 'block') {
+        caja.style.display = 'none';
+      } else {
+        caja.style.display = 'block';
+      }
+    }
+
+    // Funcion para la encuesta de salida
+    function responderEncuesta(opcion) {
+      var mensaje = document.getElementById('mensajeEncuesta');
+      if (opcion === 'Si') {
+        mensaje.innerHTML = '¡Gracias por participar! Nos alegra que hayas podido graficar en GeoGebra.';
+      } else {
+        mensaje.innerHTML = '¡Gracias! Pide apoyo a un compañero del equipo PAEC del CBTis 80 para ayudarte paso a paso.';
+      }
+    }
+
+    // Funcion sencilla para dibujar los ejes X y Y en cualquier canvas de 300x300
+    function dibujarEjes(ctx) {
+      ctx.clearRect(0, 0, 300, 300);
+
+      // Cuadricula gris clarita
+      ctx.strokeStyle = '#dddddd';
+      ctx.lineWidth = 1;
+      for (var i = 0; i <= 300; i = i + 25) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 300);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(300, i);
+        ctx.stroke();
+      }
+
+      // Eje X y Eje Y en color negro
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 150);
+      ctx.lineTo(300, 150);
+      ctx.moveTo(150, 0);
+      ctx.lineTo(150, 300);
+      ctx.stroke();
+    }
+
+    // 0. Dibujo del cono y esferas de Dandelin en la pagina de Inicio
+    function dibujarConoInicio() {
+      var canvas = document.getElementById('dibujoInicio');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 300, 300);
+
+      // Triangulo del cono
+      ctx.fillStyle = '#e6f2ff';
+      ctx.strokeStyle = '#003366';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(150, 20);
+      ctx.lineTo(40, 270);
+      ctx.lineTo(260, 270);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Esfera 1 (arriba)
+      ctx.fillStyle = '#ffff99';
+      ctx.strokeStyle = '#999900';
+      ctx.beginPath();
+      ctx.arc(150, 95, 31, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+
+      // Esfera 2 (abajo)
+      ctx.fillStyle = '#ccffcc';
+      ctx.strokeStyle = '#006600';
+      ctx.beginPath();
+      ctx.arc(150, 205, 55, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+
+      // Plano de corte inclinado (linea roja)
+      ctx.strokeStyle = '#cc0000';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(65, 185);
+      ctx.lineTo(235, 110);
+      ctx.stroke();
+
+      // Puntos de los Focos F1 y F2
+      ctx.fillStyle = '#cc0000';
+      ctx.beginPath();
+      ctx.arc(162, 123, 4, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(130, 155, 4, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Etiquetas de texto
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 12px Arial';
+      ctx.fillText('Esfera 1', 185, 85);
+      ctx.fillText('Esfera 2', 210, 210);
+      ctx.fillStyle = '#cc0000';
+      ctx.fillText('Foco F1', 168, 120);
+      ctx.fillText('Foco F2', 80, 152);
+      ctx.fillText('Plano de corte', 185, 145);
+    }
+
+    // 1. Dibujar Circunferencia
+    function dibujarCirc() {
+      var canvas = document.getElementById('dibujoCirc');
+      var ctx = canvas.getContext('2d');
+      dibujarEjes(ctx);
+
+      var r = document.getElementById('rangoCirc').value;
+      var escala = 25;
+
+      document.getElementById('textoCirc').innerHTML =
+        '<b>Radio r = ' + r + ' | Ecuacion: x² + y² = ' + (r * r) + '</b>';
+
+      // Circulo azul
+      ctx.strokeStyle = '#0055aa';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(150, 150, r * escala, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Punto centro rojo
+      ctx.fillStyle = '#cc0000';
+      ctx.beginPath();
+      ctx.arc(150, 150, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    // 2. Dibujar Elipse
+    function dibujarElipse() {
+      var canvas = document.getElementById('dibujoElipse');
+      var ctx = canvas.getContext('2d');
+      dibujarEjes(ctx);
+
+      var a = document.getElementById('rangoElipseA').value;
+      var b = document.getElementById('rangoElipseB').value;
+      var escala = 25;
+
+      document.getElementById('textoElipse').innerHTML =
+        '<b>a = ' + a + ', b = ' + b + ' | Ecuacion: x²/' + (a * a) + ' + y²/' + (b * b) + ' = 1</b>';
+
+      // Elipse verde
+      ctx.strokeStyle = '#006600';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(150, 150, a * escala, b * escala, 0, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Focos F1 y F2
+      var c = Math.sqrt(Math.abs(a * a - b * b));
+      ctx.fillStyle = '#cc0000';
+      ctx.beginPath();
+      ctx.arc(150 - c * escala, 150, 4, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(150 + c * escala, 150, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    // 3. Dibujar Parabola
+    function dibujarParabola() {
+      var canvas = document.getElementById('dibujoPar');
+      var ctx = canvas.getContext('2d');
+      dibujarEjes(ctx);
+
+      var p = document.getElementById('rangoPar').value;
+      var escala = 25;
+
+      document.getElementById('textoPar').innerHTML =
+        '<b>p = ' + p + ' | Ecuacion: x² = ' + (4 * p) + 'y | Foco: (0, ' + p + ') | Directriz: y = -' + p + '</b>';
+
+      // Linea directriz azul abajo
+      ctx.strokeStyle = '#0055aa';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 150 + p * escala);
+      ctx.lineTo(300, 150 + p * escala);
+      ctx.stroke();
+
+      // Curva de la parabola y = x^2 / (4p)
+      ctx.strokeStyle = '#cc6600';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (var px = -150; px <= 150; px = px + 2) {
+        var x = px / escala;
+        var y = (x * x) / (4 * p);
+        var py = 150 - y * escala;
+        if (px === -150) {
+          ctx.moveTo(150 + px, py);
+        } else {
+          ctx.lineTo(150 + px, py);
+        }
+      }
+      ctx.stroke();
+
+      // Punto Foco rojo
+      ctx.fillStyle = '#cc0000';
+      ctx.beginPath();
+      ctx.arc(150, 150 - p * escala, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    // 4. Dibujar Hiperbola
+    function dibujarHiperbola() {
+      var canvas = document.getElementById('dibujoHip');
+      var ctx = canvas.getContext('2d');
+      dibujarEjes(ctx);
+
+      var a = document.getElementById('rangoHipA').value;
+      var b = document.getElementById('rangoHipB').value;
+      var escala = 25;
+
+      document.getElementById('textoHip').innerHTML =
+        '<b>a = ' + a + ', b = ' + b + ' | Ecuacion: x²/' + (a * a) + ' - y²/' + (b * b) + ' = 1</b>';
+
+      // Rama derecha de la hiperbola
+      ctx.strokeStyle = '#990000';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (var y = -6; y <= 6; y = y + 0.1) {
+        var x = a * Math.sqrt(1 + (y * y) / (b * b));
+        var px = 150 + x * escala;
+        var py = 150 - y * escala;
+        if (y === -6) {
+          ctx.moveTo(px, py);
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+
+      // Rama izquierda de la hiperbola
+      ctx.beginPath();
+      for (var y = -6; y <= 6; y = y + 0.1) {
+        var x = -a * Math.sqrt(1 + (y * y) / (b * b));
+        var px = 150 + x * escala;
+        var py = 150 - y * escala;
+        if (y === -6) {
+          ctx.moveTo(px, py);
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+
+      // Focos F1 y F2
+      var c = Math.sqrt(a * a + b * b);
+      ctx.fillStyle = '#003366';
+      ctx.beginPath();
+      ctx.arc(150 - c * escala, 150, 4, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(150 + c * escala, 150, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    // Cuando cargue la pagina se dibujan todas las graficas
+    window.onload = function() {
+      dibujarConoInicio();
+      dibujarCirc();
+      dibujarElipse();
+      dibujarParabola();
+      dibujarHiperbola();
+    };
+  </script>
+
+</body>
+</html>
